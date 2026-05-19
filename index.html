@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil VG - Solution Consultant & AI Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0f1f;
+            --secondary: #1a2332;
+            --accent: #00d9ff;
+            --accent-dark: #0098b0;
+            --text-light: #e0e6ff;
+            --text-muted: #8b92b0;
+            --success: #00ff88;
+            --warning: #ffb700;
+            --card-bg: rgba(26, 35, 50, 0.5);
+            --border: rgba(0, 217, 255, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0f1625 50%, #1a0033 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 15, 31, 0.7);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--success), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .skill-category h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-category p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Experience */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--success), transparent);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-item h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-item .date {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .timeline-item ul li {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Education */
+        .education-items {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            box-shadow: 0 8px 32px rgba(0, 217, 255, 0.15);
+            transform: translateX(8px);
+        }
+
+        .education-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .education-item .year {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info a {
+            display: block;
+            color: var(--accent);
+            text-decoration: none;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--success);
+            transform: scale(1.05);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 217, 255, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.6); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: -15px;
+            }
+
+            .timeline-item {
+                padding-left: 2rem;
+            }
+
+            section h2 {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">NIKHIL</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-subtitle">✨ AI Engineer & Solution Architect</div>
+                <h1>Nikhil VG</h1>
+                <p>Building intelligent enterprise automation and AI-powered solutions</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="mailto:nikhilvg2000@gmail.com" class="btn btn-secondary">Email Me</a>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    📍 Bengaluru, Karnataka | 📱 +91-73531 33690
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Solution Consultant & AI Engineer</h3>
+                    <p>
+                        Experienced in designing and implementing cutting-edge AI solutions, specializing in Agentic AI, 
+                        Generative AI, and enterprise automation. I excel at transforming complex business challenges into 
+                        scalable, intelligent workflows.
+                    </p>
+                    <p>
+                        With hands-on expertise in RAG-based applications, AI agents, and enterprise integrations, I help 
+                        organizations automate operations, improve efficiency, and unlock the potential of AI technology.
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Technical Expertise</h3>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <h4>🤖 AI & ML</h4>
+                            <p>RAG, LangChain, Prompt Engineering, Vector Databases, LLM Orchestration, AI Agents</p>
+                        </div>
+                        <div class="skill-category">
+                            <h4>💻 Programming</h4>
+                            <p>Python, SQL, JavaScript, HTML/CSS, REST APIs, Webhooks, OAuth 2.0</p>
+                        </div>
+                        <div class="skill-category">
+                            <h4>🏢 Enterprise Tools</h4>
+                            <p>Jira, ServiceNow, Zendesk, Microsoft Graph API, Shopify, Dynamics</p>
+                        </div>
+                        <div class="skill-category">
+                            <h4>📊 Analytics</h4>
+                            <p>Power BI, Apache Superset, Log Analysis, RCA, Debugging</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Solution Consultant</h3>
+                    <div class="date">Rezolve.ai | Mar 2026 – Present</div>
+                    <p>Designing and implementing Agentic AI workflows for enterprise automation and intelligent business process handling.</p>
+                    <ul>
+                        <li>AI-powered ticketing systems with Jira Service Management & ServiceNow integration</li>
+                        <li>RAG-based knowledge ingestion pipelines from PDFs, logs, and KB articles</li>
+                        <li>Enterprise application integration using REST APIs and webhooks</li>
+                        <li>Context-aware conversational AI bots with prompt orchestration</li>
+                        <li>Workflow automation across support, CRM, HR, and IT operations</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Product Engineer</h3>
+                    <div class="date">Amoga Software Solutions | Nov 2023 – March 2026</div>
+                    <p>Developed automation workflows and enterprise integrations for SaaS platforms.</p>
+                    <ul>
+                        <li>Automation workflows using Python, SQL, and JavaScript</li>
+                        <li>API integration: Shopify, Microsoft Graph, Shiprocket, WATI, Ameyo, Dynamics</li>
+                        <li>Dashboard development with Power BI and Apache Superset</li>
+                        <li>L1/L2/L3 support, incident management, RCA, and troubleshooting</li>
+                        <li>CRM, ticketing, lead management, and order management systems</li>
+                        <li>Reduced manual effort by 40% through workflow automation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Key Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>BWOV2 – AI ITSM Application</h3>
+                    <p>Developed AI-powered ITSM and chatbot automation solutions for ticketing and incident management integrated with Jira Service Management and ServiceNow.</p>
+                    <div class="project-tags">
+                        <span class="tag">Agentic AI</span>
+                        <span class="tag">Jira</span>
+                        <span class="tag">ServiceNow</span>
+                        <span class="tag">Chatbot</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Zycus – AI Knowledge Ingestion</h3>
+                    <p>Built AI workflows and knowledge ingestion pipelines for intelligent document retrieval, conversational AI, and enterprise support automation.</p>
+                    <div class="project-tags">
+                        <span class="tag">RAG</span>
+                        <span class="tag">GenAI</span>
+                        <span class="tag">Knowledge Base</span>
+                        <span class="tag">LangChain</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Optimizer – AI Workflow Automation</h3>
+                    <p>Designed AI-driven workflow automation and chatbot integrations for enterprise process automation, ticket handling, and operational efficiency.</p>
+                    <div class="project-tags">
+                        <span class="tag">Automation</span>
+                        <span class="tag">AI Agents</span>
+                        <span class="tag">Workflow</span>
+                        <span class="tag">Process Mining</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>CreditAccess Grameen</h3>
+                    <p>Digitized loan origination workflows and automated onboarding processes to improve operational efficiency.</p>
+                    <div class="project-tags">
+                        <span class="tag">Automation</span>
+                        <span class="tag">Workflow</span>
+                        <span class="tag">Finance</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Uquifa ERP</h3>
+                    <p>Automated inventory and procurement workflows, reducing manual workload by 40% and improving supply chain efficiency.</p>
+                    <div class="project-tags">
+                        <span class="tag">ERP</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">Supply Chain</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>Motilal Oswal Analytics</h3>
+                    <p>Built API integrations and dashboards for trading analytics and real-time reporting with Power BI.</p>
+                    <div class="project-tags">
+                        <span class="tag">API Integration</span>
+                        <span class="tag">Power BI</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-items">
+                <div class="education-item">
+                    <h3>MBA – Information Technology Management</h3>
+                    <p>Jain University</p>
+                    <div class="year">2023 – 2025</div>
+                </div>
+                <div class="education-item">
+                    <h3>BE – Civil Engineering</h3>
+                    <p>New Horizon College of Engineering</p>
+                    <div class="year">2018 – 2022</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <div class="contact-info">
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                    Have an exciting project or opportunity? I'd love to hear about it!
+                </p>
+                <a href="mailto:nikhilvg2000@gmail.com">📧 nikhilvg2000@gmail.com</a>
+                <a href="tel:+917353133690">📱 +91-73531 33690</a>
+                <a href="https://linkedin.com/in/nikhil-vg" target="_blank">💼 LinkedIn Profile</a>
+                
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/nikhil-vg" class="social-link" title="LinkedIn" target="_blank">in</a>
+                    <a href="mailto:nikhilvg2000@gmail.com" class="social-link" title="Email">✉</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nikhil VG. All rights reserved. | Crafted with AI & ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll on nav click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > .container > *:not(h2)').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
